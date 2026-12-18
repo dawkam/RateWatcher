@@ -2,14 +2,14 @@ using Microsoft.Extensions.Options;
 
 namespace RateWatcher
 {
-    public class Worker(IOptions<RateWatcherOptions> options, IServiceScopeFactory seriveScope, ILogger<Worker> logger, FileRateHistoryRepository fileRateController, RateChangeDetector rateChangeDetector) : BackgroundService
+    public class Worker(IOptions<RateWatcherOptions> options, IServiceScopeFactory serivceScope, ILogger<Worker> logger, FileRateHistoryRepository fileRateHistoryRepository, RateChangeDetector rateChangeDetector) : BackgroundService
     {
         protected override async Task ExecuteAsync(CancellationToken cancellationToken)
         {
             var optionsCopy = options.Value;
             try
             {
-                var lastRates = await fileRateController.GetNewestRate(cancellationToken);
+                var lastRates = await fileRateHistoryRepository.GetNewestRate(cancellationToken);
                 rateChangeDetector.InitLastRates(lastRates);
             }
             catch (Exception e) when (!cancellationToken.IsCancellationRequested)
@@ -20,7 +20,7 @@ namespace RateWatcher
 
             while (!cancellationToken.IsCancellationRequested)
             {
-                await using var scope = seriveScope.CreateAsyncScope();
+                await using var scope = serivceScope.CreateAsyncScope();
 
                 var nbp = scope.ServiceProvider.GetRequiredService<NBPClient>();
                 foreach (var currency in options.Value.Currency)
@@ -32,9 +32,9 @@ namespace RateWatcher
                         {
                             if (rateChangeDetector.IsRateChange(data))
                             {
-                                this.PintRate(data.code, data.rates[0].mid);
+                                this.PrintRate(data.Code, data.Rates[0].Mid);
 
-                                await fileRateController.SaveNewRateAsync(data.code, data.rates[0].mid, data.rates[0].effectiveDate, cancellationToken);
+                                await fileRateHistoryRepository.SaveNewRateAsync(data.Code, data.Rates[0].Mid, data.Rates[0].effectiveDate, cancellationToken);
                             }
                         }
                     }
@@ -47,7 +47,7 @@ namespace RateWatcher
             }
         }
 
-        private void PintRate(string currencyCode, decimal currencyValue)
+        private void PrintRate(string currencyCode, decimal currencyValue)
         {
             try
             {

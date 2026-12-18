@@ -18,19 +18,19 @@ namespace RateWatcher
 
         public bool IsRateChange(NBPData data)
         {
-            decimal newValue = data.rates[0].mid;
+            decimal newValue = data.Rates[0].Mid;
             var optionsCopy = options.Value;
             var result = false;
 
-            if (!currentRate.TryGetValue(data.code, out decimal currentValue))
+            if (!currentRate.TryGetValue(data.Code, out decimal currentValue))
             {
-                currentRate.Add(data.code, newValue);
+                currentRate.Add(data.Code, newValue);
                 result = true;
 
             }
             else if (IsRateReachThreshold(currentValue, newValue, optionsCopy.ValueChangeThreshold))
             {
-                currentRate[data.code] = newValue;
+                currentRate[data.Code] = newValue;
                 result = true;
             }
 
