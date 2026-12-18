@@ -13,10 +13,10 @@ namespace RateWatcher.Tests
             decimal value = 3.9885m;
             var nbpData = new NBPData()
             {
-                code = code,
-                rates = [new NBPRate()
+                Code = code,
+                Rates = [new NBPRate()
                 {
-                    mid = value
+                    Mid = value
                 }]
             };
 
@@ -39,10 +39,10 @@ namespace RateWatcher.Tests
             var rateChangeDetector = InitTestData(options);
             var newNBPData = new NBPData()
             {
-                code = code,
-                rates = [new NBPRate()
+                Code = code,
+                Rates = [new NBPRate()
                 {
-                    mid = newRate
+                    Mid = newRate
                 }]
             };
             var result = rateChangeDetector.IsRateChange(newNBPData);
@@ -56,30 +56,30 @@ namespace RateWatcher.Tests
             var rateChangeDetector = new RateChangeDetector(options);
             var nbpDataUSD = new NBPData()
             {
-                code = "USD",
-                rates = [new NBPRate()
+                Code = "USD",
+                Rates = [new NBPRate()
                 {
-                    mid = initValue
+                    Mid = initValue
                 }]
             };
             rateChangeDetector.IsRateChange(nbpDataUSD);
 
             var nbpDataEUR = new NBPData()
             {
-                code = "EUR",
-                rates = [new NBPRate()
+                Code = "EUR",
+                Rates = [new NBPRate()
                 {
-                    mid = initValue + 0.5m
+                    Mid = initValue + 0.5m
                 }]
             };
             rateChangeDetector.IsRateChange(nbpDataEUR);
 
             var nbpDataCHF = new NBPData()
             {
-                code = "CHF",
-                rates = [new NBPRate()
+                Code = "CHF",
+                Rates = [new NBPRate()
                 {
-                    mid = initValue + 1m
+                    Mid = initValue + 1m
                 }]
             };
             rateChangeDetector.IsRateChange(nbpDataCHF);
